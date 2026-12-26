@@ -519,6 +519,12 @@ RSpec.describe 'Struct' do
       expect(subject.theme).to be_eql('dark')
       expect(subject.settings.theme).to be_eql('dark')
     end
+
+    it 'does not raise when the struct is nil' do
+      subject.settings = nil
+      expect(subject.theme).to be_nil
+      expect { subject.theme = 'dark' }.not_to raise_error
+    end
   end
 
   context 'on json array columns' do

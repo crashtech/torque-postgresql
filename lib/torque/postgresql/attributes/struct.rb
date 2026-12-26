@@ -92,7 +92,7 @@ module Torque
             Array.wrap(delegate).flat_map do |property|
               [property, "#{property}="]
             end.then do |delegations|
-              model.delegate(*delegations, to: column) if delegations.any?
+              model.delegate(*delegations, to: column, allow_nil: true) if delegations.any?
             end
 
             model.validates(column, nested: true, allow_blank: true)
